@@ -1,0 +1,15 @@
+{{define "layout"}}{{template "site" .}}{{end}}
+{{define "content"}}{{$d := .D}}{{$e := .D.E}}{{$site := .D.Site}}
+{{if $d.TownLink}}<p><a href="/towns">All towns</a> › <a href="{{$d.TownLink}}">{{$e.Town}}</a></p>{{end}}
+<h1>{{$e.Name}}</h1>
+{{if $e.Note}}<p class="lines">{{$e.Note}}</p>{{end}}
+<dl>{{if not $e.Online}}<dt>Address</dt><dd>{{$e.Street}}<br>{{$e.Postcode}} {{$e.Town}}{{if $e.Region}}<br>{{$e.Region}}{{end}}</dd>{{end}}
+{{if $e.Hours}}<dt>Opening hours</dt><dd class="lines">{{$e.Hours}}</dd>{{end}}
+{{if $e.Phone}}<dt>Phone</dt><dd>{{$e.Phone}}</dd>{{end}}
+{{if $e.Web}}<dt>Website</dt><dd><a href="{{$e.Web}}" rel="noopener">{{$e.Web}}</a></dd>{{end}}
+{{if $d.Products}}<dt>Products</dt><dd>{{join $d.Products ", "}}</dd>{{end}}
+{{if $e.Verified}}<dt>Last confirmed</dt><dd>{{$e.Verified.Text}}</dd>{{end}}</dl>
+<p>{{if $e.HasPoint}}<a class="button" href="{{$e.MapLink}}" rel="noopener">Open in OpenStreetMap</a>{{end}} {{if $site.Suggest}}<a class="button ghost" href="/suggest?shop={{$e.ID}}" rel="nofollow">Something is wrong here</a>{{end}}</p>
+<p class="hint">Please call the shop before a long way: stocks and hours change.</p>
+{{if $d.Near}}<h2>Other shops near it</h2><ul class="shops">{{range $d.Near}}<li>{{template "shopitem" .}}<span class="km">{{$site.Show .Km (or .Approx $e.Approx)}}</span><p>{{.Address}}</p></li>{{end}}</ul>{{end}}
+{{end}}

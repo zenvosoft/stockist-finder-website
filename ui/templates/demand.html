@@ -1,0 +1,6 @@
+{{define "content"}}{{$d := .D}}
+<div class="page-head"><h1>Demand</h1><a class="button ghost" href="/demand.csv">Export CSV</a></div>
+<p class="lead">Places that visitors searched in the last {{$d.Months}} months. Those without a shop near come first: a new stockist there would help most.</p>
+<div class="table-wrap"><table><thead><tr><th>Place</th><th class="num">Searches</th><th class="num">No shop within {{num $d.Settings.Radius}} {{$d.Settings.Unit}}</th></tr></thead><tbody>{{range $d.Rows}}<tr><td>{{.Place}}</td><td class="num">{{.Count}}</td><td class="num">{{.Far}}</td></tr>{{else}}<tr><td colspan="3" class="empty">No searches yet.</td></tr>{{end}}</tbody></table></div>{{pager $d.Pager}}
+<p class="hint">Only places from your list are counted, with the month and nothing about the visitor. Known search robots are left out. One person who searches twice counts twice, and pages that a browser or proxy still holds are not counted.</p>
+{{end}}

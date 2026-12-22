@@ -1,0 +1,84 @@
+{{define "head"}}{{end}}
+
+{{define "site"}}<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{if ne .Title .App}}{{.Title}} · {{.App}}{{else}}{{.App}}: find a shop near you{{end}}</title>
+{{with .D}}{{with .Description}}<meta name="description" content="{{.}}">
+{{end}}{{if .NoIndex}}<meta name="robots" content="noindex, follow">
+{{else if .Canonical}}<link rel="canonical" href="{{.Canonical}}">
+{{end}}{{with .LD}}<script type="application/ld+json">{{.}}</script>
+{{end}}{{else}}<meta name="description" content="Type your town or postcode and see the nearest shops that sell {{.App}}, with address and opening hours.">
+{{end}}<style>
+:root{--accent:{{.Accent}};--text:#1b1f24;--muted:#57606a;--line:#dfe3e8}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 system-ui,"Segoe UI",sans-serif;color:var(--text);background:#fff}
+a{color:var(--accent)}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;align-items:center;padding-top:.9rem;padding-bottom:.9rem}
+header a{text-decoration:none;color:inherit}
+header a:hover{text-decoration:underline}
+.name{font-weight:700;font-size:1.2rem;margin-right:auto;color:var(--accent)!important}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:8px;top:8px;background:#fff;padding:.5rem;z-index:10}
+main.wrap{padding-top:2rem;padding-bottom:3rem;min-height:60vh}
+h1{font-size:clamp(1.6rem,5vw,2.3rem);line-height:1.2;margin:0 0 .75rem}
+h2{font-size:1.25rem;margin:2rem 0 .75rem}
+h3{font-size:1.1rem;margin:0}
+.search{display:grid;gap:.75rem;grid-template-columns:2fr 1fr 1fr auto;align-items:end;background:#f6f7f9;border:1px solid var(--line);border-radius:12px;padding:1.1rem;margin:1.25rem 0}
+.search.small{grid-template-columns:1fr auto;max-width:36rem}
+.field{display:flex;flex-direction:column;gap:.25rem}
+form.message .field{margin-bottom:1rem}
+form.message{max-width:36rem}
+label{font-weight:600;font-size:.92rem}
+input,select,textarea{font:inherit;padding:.6rem .7rem;border:1px solid #8c959f;border-radius:8px;background:#fff;color:inherit;width:100%}
+button,.button{font:inherit;font-weight:600;padding:.6rem 1.2rem;border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;cursor:pointer;display:inline-block}
+button.ghost,.button.ghost{background:#fff;color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+ul.shops{list-style:none;margin:0;padding:0}
+ul.shops li{display:grid;grid-template-columns:1fr auto;gap:.1rem 1rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+ul.shops p{margin:0;color:var(--muted);grid-column:1/-1}
+.km{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+ul.plain{list-style:none;margin:0;padding:0;columns:14rem;column-gap:2rem}
+ul.plain li{padding:.2rem 0;break-inside:avoid}
+.muted,.hint{color:var(--muted)}
+.note{background:#fff8e6;border:1px solid #f0d58c;border-radius:8px;padding:.8rem 1rem;margin:1rem 0}
+.flash{border-radius:8px;padding:.8rem 1rem;background:#e7f6ec}
+.flash.error,.field-error{color:#a40e26}
+.flash.error{background:#ffebe9}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:.5rem 1.5rem;margin:1.25rem 0}
+dt{color:var(--muted)}
+dd{margin:0}
+.lines{white-space:pre-line}
+.pager{display:flex;gap:1rem;align-items:center;margin:1.25rem 0}
+.trap{position:absolute;left:-9999px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:.92rem;padding:1.25rem 0 2rem}
+footer p{margin:.25rem 0}
+@media (max-width:640px){.search{grid-template-columns:1fr 1fr}.search>:first-child,.search>button{grid-column:1/-1}.search.small{grid-template-columns:1fr}dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:.75rem}}
+@media print{header nav,.search,footer,.button{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="name" href="{{if .SignedIn}}/stores{{else}}/{{end}}">{{.App}}</a><a href="/stores">Find a shop</a><a href="/towns">All towns</a>{{if .SignedIn}}<a href="/dashboard">Back office</a>{{end}}</div></header>
+<main id="main" class="wrap">{{if .FlashText}}<p class="flash {{.FlashKind}}" role="status">{{.FlashText}}</p>{{end}}
+{{template "content" .}}
+</main>
+<footer><div class="wrap"><p><a href="/stores">Find a shop</a> · <a href="/towns">All towns</a>{{with .D}}{{if .Site.Suggest}} · <a href="/suggest">Shop missing or wrong?</a>{{end}}{{end}} · <a href="/privacy">Privacy</a></p>{{with .D}}{{with .Site.Source}}<p>{{.}}</p>{{end}}{{end}}</div></footer>
+</body>
+</html>{{end}}
+
+{{define "shopitem"}}<h3><a href="/stores/{{.ID}}">{{.Name}}</a></h3>{{end}}
+
+{{define "state"}}{{if eq . "live"}}{{badge "good" "Live"}}{{else if eq . "draft"}}{{badge "info" "Draft"}}{{else}}{{badge "muted" "Closed"}}{{end}}{{end}}
+
+{{define "history"}}
+<details class="card"><summary>History ({{len .}})</summary>
+<div class="table-wrap"><table>
+<thead><tr><th>When</th><th>Who</th><th>Action</th><th>Detail</th></tr></thead>
+<tbody>{{range .}}<tr><td>{{datetime .CreatedAt}}</td><td>{{.Actor}}</td><td>{{.Action}}</td><td>{{.Detail}}</td></tr>
+{{else}}<tr><td colspan="4" class="empty">No history.</td></tr>{{end}}</tbody></table></div></details>
+{{end}}

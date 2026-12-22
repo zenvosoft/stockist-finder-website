@@ -1,0 +1,11 @@
+{{define "content"}}{{$d := .D}}
+<h1>{{if $d.ID}}Edit shop{{else}}New shop{{end}}</h1>
+{{formerror $d.F}}
+<form method="post" class="card">{{csrf $}}<div class="form-grid">{{input $d.F "code" "Code" "text" "required" "maxlength=20"}}{{input $d.F "name" "Name" "text" "required" "maxlength=120"}}{{choose $d.F "status" "State" $d.States "required"}}{{input $d.F "verified" "Details confirmed on" "date"}}</div>{{checkbox $d.F "online" "Online shop without a counter"}}
+<div class="form-grid">{{input $d.F "street" "Street and number" "text" "maxlength=120"}}{{input $d.F "postcode" "Postcode" "text" "maxlength=20"}}{{input $d.F "town" "Town" "text" "maxlength=100"}}{{input $d.F "region" "Region" "text" "maxlength=100"}}{{input $d.F "country" "Country (two letters)" "text" "maxlength=2"}}{{input $d.F "phone" "Phone" "tel" "maxlength=40"}}{{input $d.F "web" "Website" "text" "maxlength=300"}}{{input $d.F "lat" "Latitude" "text" "inputmode=decimal" "placeholder=52.5200"}}{{input $d.F "lon" "Longitude" "text" "inputmode=decimal" "placeholder=13.4050"}}</div>
+<p class="hint">Latitude and longitude are in decimal degrees (WGS 84). Many map sites show them when you select a point. Check that their terms allow you to store them. If you leave them empty, the middle of the postcode is used.</p>
+{{textarea $d.F "hours" "Opening hours, one line for each rule"}}<p class="hint">Search engines can read lines such as Mo-Fr 09:00-18:00 or Sa,Su 10:00-16:00. Other text is shown to visitors only.</p>
+{{input $d.F "note" "Public note" "text" "maxlength=300"}}
+{{if $d.Products}}<fieldset><legend>Products it sells</legend>{{range $d.Products}}{{checkbox $d.F .Value .Label}}{{end}}</fieldset>{{end}}
+<button type="submit">Save</button> <a class="button ghost" href="{{if $d.ID}}/shops/{{$d.ID}}{{else}}/shops{{end}}">Cancel</a></form>
+{{end}}

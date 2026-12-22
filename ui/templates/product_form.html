@@ -1,0 +1,6 @@
+{{define "content"}}
+<h1>{{if .D.ID}}Edit product{{else}}New product{{end}}</h1>
+{{formerror .D.F}}
+<form method="post" class="card">{{csrf $}}<div class="form-grid">{{input .D.F "code" "Code" "text" "required" "maxlength=20"}}{{input .D.F "name" "Public name" "text" "required" "maxlength=100"}}</div>{{checkbox .D.F "active" "Active"}}
+<button type="submit">Save</button> <a class="button ghost" href="/products">Cancel</a></form>
+{{end}}

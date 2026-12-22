@@ -1,0 +1,6 @@
+{{define "layout"}}{{template "site" .}}{{end}}
+{{define "content"}}
+<h1>All towns with shops</h1>
+{{range .D.Regions}}{{if .Name}}<h2>{{.Name}}</h2>{{end}}<ul class="plain">{{range .Towns}}<li><a href="{{.Link}}">{{.Name}}</a> <span class="muted">{{.Count}}</span></li>{{end}}</ul>{{else}}<p class="muted">There are no shops in our list yet.</p>{{end}}
+{{if .D.Online}}<h2>Online</h2><ul class="plain">{{range .D.Online}}<li><a href="/stores/{{.ID}}">{{.Name}}</a></li>{{end}}</ul>{{end}}
+{{end}}

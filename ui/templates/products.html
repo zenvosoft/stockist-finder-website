@@ -1,0 +1,5 @@
+{{define "content"}}
+<div class="page-head"><h1>Products</h1>{{if can $ "supervisor"}}<a class="button" href="/products/new">New product</a>{{end}}</div>
+<div class="table-wrap"><table><thead><tr><th>Code</th><th>Name</th><th>State</th></tr></thead><tbody>{{range .D}}<tr><td>{{if can $ "supervisor"}}<a href="/products/{{.ID}}/edit">{{.Code}}</a>{{else}}{{.Code}}{{end}}</td><td>{{.Name}}</td><td>{{if .Active}}{{badge "good" "Active"}}{{else}}{{badge "muted" "Not active"}}{{end}}</td></tr>{{else}}<tr><td colspan="3" class="empty">No products yet.</td></tr>{{end}}</tbody></table></div>
+<p class="hint">Visitors can choose an active product and see only the shops that sell it. Without products the choice does not appear.</p>
+{{end}}

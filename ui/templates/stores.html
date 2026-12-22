@@ -1,0 +1,20 @@
+{{define "layout"}}{{template "site" .}}{{end}}
+{{define "content"}}{{$d := .D}}{{$site := .D.Site}}
+<h1>{{.Title}}</h1>
+{{formerror $d.F}}
+{{if and $site.Intro (not $d.Asked) (not $d.Town)}}<p class="lines">{{$site.Intro}}</p>{{end}}
+<form class="search" action="/stores" method="get" role="search">{{input $d.F "q" "Town or postcode" "search" "maxlength=100" "autocomplete=postal-code"}}{{if $d.Products}}<div class="field"><label for="product">Product</label><select id="product" name="product"><option value="">any product</option>{{range $d.Products}}<option value="{{.Value}}"{{if eq .Value ($d.F.Get "product")}} selected{{end}}>{{.Label}}</option>{{end}}</select></div>{{end}}<div class="field"><label for="within">Within</label><select id="within" name="within">{{range $d.Radii}}<option value="{{.Value}}"{{if eq .Value ($d.F.Get "within")}} selected{{end}}>{{.Label}}</option>{{end}}</select></div><button type="submit">Find shops</button></form>
+<p><button type="button" class="ghost" id="near" hidden>Use my position</button> <span id="near-text" class="muted" role="status"></span></p>
+{{if $d.Choices}}<h2>Which place do you mean?</h2><ul class="plain">{{range $d.Choices}}<li><a href="{{.Link}}">{{.Label}}</a>{{if .Detail}} <span class="muted">{{.Detail}}</span>{{end}}</li>{{end}}</ul>
+{{else if $d.Near}}
+{{if $d.Hits}}<p class="muted">{{$d.Pager.Total}} {{if eq $d.Pager.Total 1}}shop{{else}}shops{{end}}{{if $d.Radius}} within {{num $d.Radius}} {{$site.Unit}}{{end}}, the nearest first. Distances are straight lines, not routes.</p>
+<ul class="shops">{{range $d.Hits}}<li>{{template "shopitem" .}}<span class="km">{{$site.Show .Km .Approx}}</span><p>{{.Address}}</p></li>{{end}}</ul>{{pager $d.Pager}}
+{{else}}<p class="note">There is no shop within {{num $d.Radius}} {{$site.Unit}}{{if $d.F.Get "product"}} with this product{{end}}.{{if $d.Far}} These are the nearest:{{end}}</p>
+<ul class="shops">{{range $d.Far}}<li>{{template "shopitem" .}}<span class="km">{{$site.Show .Km .Approx}}</span><p>{{.Address}}</p></li>{{end}}</ul>{{end}}
+{{else if or $d.Asked $d.Town}}
+{{if $d.Listed}}{{if $d.Asked}}<p class="muted">These shops fit your text. Their distance is not known.</p>{{end}}<ul class="shops">{{range $d.Listed}}<li>{{template "shopitem" .}}<p>{{.Address}}</p></li>{{end}}</ul>{{pager $d.Pager}}
+{{else}}<p class="note">We do not know this place. Try the postcode, a larger town near you, or <a href="/towns">the list of all towns</a>.</p>{{end}}
+{{else}}<p class="muted">{{if $d.Total}}Shops in our list: {{$d.Total}}. <a href="/towns">See all towns</a>{{else}}There are no shops in our list yet.{{end}}</p>{{end}}
+{{if $d.Online}}<h2>Buy online</h2><ul class="shops">{{range $d.Online}}<li><h3><a href="{{.Web}}" rel="noopener">{{.Name}}</a></h3>{{if .Note}}<p>{{.Note}}</p>{{end}}</li>{{end}}</ul>{{end}}
+<script src="/assets/near.js" defer></script>
+{{end}}

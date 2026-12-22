@@ -1,0 +1,19 @@
+/* Styles of the back office. The website has its own in _site.html. */
+.lead{color:var(--muted);margin:0 0 1rem}
+.start{margin:0;padding-left:1.25rem}
+.notice{padding:.75rem 1rem;border-radius:8px;margin:0 0 1rem;background:var(--warn-bg);color:var(--warn)}
+.stat a{color:inherit;text-decoration:none}
+.stat a:hover{text-decoration:underline}
+.prose{white-space:pre-wrap}
+summary{cursor:pointer;font-weight:600}
+details.card>.table-wrap{margin-top:1rem}
+fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 1rem;padding:.75rem 1rem 0;display:flex;flex-wrap:wrap;gap:0 1.5rem}
+legend{font-weight:600;font-size:.92rem;padding:0 .35rem}
+button.text{background:none;border:0;padding:0;color:var(--bad);font-weight:400;text-decoration:underline}
+@media (max-width:500px){
+.opt{display:none}
+dl.facts{grid-template-columns:1fr;gap:0}
+dl.facts dd{margin-bottom:.5rem}
+.filters .field,.filters .field input,.filters .field select{width:100%!important}
+th,td{padding:.5rem}
+}

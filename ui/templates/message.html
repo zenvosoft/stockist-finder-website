@@ -1,0 +1,7 @@
+{{define "content"}}{{$m := .D}}
+<h1>Message {{if $m.Done}}{{badge "good" "Settled"}}{{else}}{{badge "warn" "Open"}}{{end}}</h1>
+<section class="card"><dl class="facts"><dt>Received</dt><dd>{{datetime $m.CreatedAt}}</dd><dt>About</dt><dd>{{$m.Kind}}</dd>{{if $m.Shop}}<dt>Shop</dt><dd><a href="/shops/{{$m.ShopID}}">{{$m.Shop}}</a></dd>{{end}}<dt>Text</dt><dd class="prose">{{$m.Text}}</dd><dt>E-mail</dt><dd>{{if $m.Email}}{{$m.Email}}{{else}}–{{end}}</dd>{{if $m.Done}}<dt>Settled</dt><dd class="prose">{{$m.Answer}} ({{$m.By}})</dd>{{end}}</dl></section>
+<p class="hint">A stranger wrote this. Check it with the shop before you change an entry.</p>
+{{if not $m.Done}}<section class="card"><h2>Settle</h2><form method="post" action="/messages/{{$m.ID}}/settle">{{csrf $}}<div class="field"><label for="answer">What you did</label><input id="answer" name="answer" required maxlength="500"></div><button type="submit">Settle</button></form></section>{{end}}
+<form method="post" action="/messages/{{$m.ID}}/erase" data-confirm="Erase this message for good?">{{csrf $}}<button type="submit" class="danger">Erase message</button></form>
+{{end}}

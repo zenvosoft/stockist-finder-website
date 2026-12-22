@@ -1,0 +1,5 @@
+{{define "content"}}{{$d := .D}}
+<h1>Messages</h1>
+<div class="table-wrap"><table><thead><tr><th>Received</th><th>About</th><th>Shop</th><th>State</th></tr></thead><tbody>{{range $d.Rows}}<tr><td><a href="/messages/{{.ID}}">{{datetime .CreatedAt}}</a></td><td>{{.Kind}}</td><td>{{.Shop}}</td><td>{{if .Done}}{{badge "good" "Settled"}}{{else}}{{badge "warn" "Open"}}{{end}}</td></tr>{{else}}<tr><td colspan="4" class="empty">No messages.</td></tr>{{end}}</tbody></table></div>{{pager $d.Pager}}
+<p class="hint">Every message is erased {{$d.Settings.KeepDays}} days after it came in.</p>
+{{end}}

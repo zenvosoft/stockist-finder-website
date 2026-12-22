@@ -1,0 +1,7 @@
+{{define "layout"}}{{template "site" .}}{{end}}
+{{define "content"}}{{$site := .D.Site}}
+<h1>Privacy</h1>
+{{if $site.Privacy}}<p class="lines">{{$site.Privacy}}</p>{{end}}
+<h2>What the software does</h2>
+<ul><li>You can search without an account. The website sets no cookie for visitors and loads nothing from other servers.</li><li>It counts how often a town or postcode from its own list is searched in a month. It does not store who searched, or the text you typed.</li><li>If you press “Use my position”, your browser asks you first. The position is rounded to about one kilometre, used for the answer, and not stored.</li>{{if $site.Suggest}}<li>If you send a message, the text and the optional e-mail address are stored for at most {{$site.KeepDays}} days and then erased.</li><li>To stop spam, the address of your connection is kept in the memory of the server for an hour after you send a message.</li>{{end}}</ul>
+{{end}}

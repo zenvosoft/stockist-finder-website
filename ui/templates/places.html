@@ -1,0 +1,6 @@
+{{define "content"}}{{$d := .D}}
+<div class="page-head"><h1>Places</h1><div class="actions">{{if can $ "operator"}}<a class="button" href="/places/new">New place</a><a class="button ghost" href="/places/import">Import</a>{{end}}<a class="button ghost" href="/places.csv">Export CSV</a></div></div>
+<p class="lead">Towns and postcodes with their positions. The search measures distances from them.</p>
+<form method="get" class="filters">{{input $d.F "q" "Postcode or name" "search"}}<button type="submit">Filter</button></form>
+<div class="table-wrap"><table><thead><tr><th>Postcode</th><th>Name</th><th class="opt">Region</th><th>Country</th><th class="num opt">Latitude</th><th class="num opt">Longitude</th>{{if can $ "operator"}}<th></th>{{end}}</tr></thead><tbody>{{range $d.Rows}}<tr><td>{{.Postcode}}</td><td>{{if can $ "operator"}}<a href="/places/{{.ID}}/edit">{{.Name}}</a>{{else}}{{.Name}}{{end}}</td><td class="opt">{{.Region}}</td><td>{{.Country}}</td><td class="num opt">{{.Lat}}</td><td class="num opt">{{.Lon}}</td>{{if can $ "operator"}}<td><form method="post" action="/places/{{.ID}}/delete" data-confirm="Delete this place?">{{csrf $}}<button type="submit" class="text">Delete</button></form></td>{{end}}</tr>{{else}}<tr><td colspan="7" class="empty">No places found.</td></tr>{{end}}</tbody></table></div>{{pager $d.Pager}}
+{{end}}

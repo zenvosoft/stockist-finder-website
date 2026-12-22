@@ -1,0 +1,9 @@
+{{define "content"}}{{$d := .D}}
+<h1>{{$d.Title}}</h1>
+{{formerror $d.F}}
+<form method="post" class="card" enctype="multipart/form-data">{{csrf $}}<div class="field"><label for="file">File</label><input id="file" name="file" type="file" accept=".csv,.txt,.tsv,text/csv"></div>{{textarea $d.F "data" "Or paste the lines"}}
+<p class="hint">The first line names the columns, separated by commas, semicolons or tabs: {{join $d.Columns ", "}}. Positions are decimal degrees with a point.</p>
+{{if $d.Places}}<p class="hint">Needed are name, lat and lon. The postcode files of GeoNames (a text file for each country, without a first line of names) work as they are. Read the licence of your source, and name it under Settings if it asks for that. A known place gets the new position.</p>{{else}}<p class="hint">Only code is needed for a known shop, and empty cells change nothing. Separate opening hours with a slash, and product codes with a space. online is yes or no. status is draft, live or closed; a new shop is a draft.</p>{{end}}
+<p class="hint">If one line is wrong, nothing is imported.</p>
+<button type="submit">Import</button> <a class="button ghost" href="{{$d.Back}}">Cancel</a></form>
+{{end}}

@@ -1,0 +1,11 @@
+{{define "layout"}}{{template "site" .}}{{end}}
+{{define "content"}}{{$d := .D}}
+<h1>Send us a message</h1>
+{{if $d.Sent}}<p class="flash" role="status">Thank you. We will check it.</p><p><a href="/stores">Back to the search</a></p>
+{{else if not $d.Site.Suggest}}<p class="note">Messages are switched off at the moment.</p>
+{{else}}{{formerror $d.F}}
+{{if $d.Shop}}<p>About: <strong>{{$d.Shop}}</strong></p>{{end}}
+<form class="message" method="post" action="/suggest">{{csrf $}}<input type="hidden" name="shop" value="{{$d.F.Get "shop"}}">{{choose $d.F "kind" "What is it about?" $d.Kinds "required"}}{{textarea $d.F "text" "Your message, with the name and town of the shop" "required" "maxlength=1000"}}{{input $d.F "email" "Your e-mail, only if you want an answer" "email" "maxlength=200" "autocomplete=email"}}
+<div class="trap" aria-hidden="true"><label for="homepage">Leave this empty</label><input id="homepage" name="homepage" tabindex="-1" autocomplete="off"></div>
+<p class="hint">We erase messages after {{$d.Site.KeepDays}} days at the latest. See <a href="/privacy">Privacy</a>.</p><button type="submit">Send</button></form>{{end}}
+{{end}}

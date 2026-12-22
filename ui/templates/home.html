@@ -1,0 +1,7 @@
+{{define "layout"}}{{template "site" .}}{{end}}
+{{define "content"}}
+<h1>Find a shop near you</h1>
+<p>Type your town or postcode and see the nearest shops, with address and opening hours.</p>
+<form class="search small" action="/stores" method="get" role="search"><div class="field"><label for="q">Town or postcode</label><input id="q" name="q" type="search" required maxlength="100" autocomplete="postal-code"></div><button type="submit">Find shops</button></form>
+<p><a href="/towns">See all towns with shops</a></p>
+{{end}}

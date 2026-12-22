@@ -1,0 +1,6 @@
+{{define "content"}}
+<h1>{{if .D.ID}}Edit place{{else}}New place{{end}}</h1>
+{{formerror .D.F}}
+<form method="post" class="card">{{csrf $}}<div class="form-grid">{{input .D.F "name" "Name" "text" "required" "maxlength=120"}}{{input .D.F "postcode" "Postcode" "text" "maxlength=20"}}{{input .D.F "region" "Region" "text" "maxlength=120"}}{{input .D.F "country" "Country (two letters)" "text" "maxlength=2"}}{{input .D.F "lat" "Latitude" "number" "required" "min=-90" "max=90" "step=any"}}{{input .D.F "lon" "Longitude" "number" "required" "min=-180" "max=180" "step=any"}}</div>
+<button type="submit">Save</button> <a class="button ghost" href="/places">Cancel</a></form>
+{{end}}

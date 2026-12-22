@@ -1,0 +1,8 @@
+{{define "content"}}
+<h1>Settings</h1>
+{{formerror .D}}
+<form method="post" class="card">{{csrf $}}{{input .D "address" "Public address of the website, such as https://shops.example.com" "text" "maxlength=200"}}<p class="hint">Search engines get this address in every page and in the sitemap.</p>
+{{textarea .D "intro" "Text above the search"}}<div class="form-grid">{{input .D "radius" "Distance selected at first" "number" "required" "min=1" "max=1000" "step=any"}}{{input .D "verify_days" "Days until a shop must be confirmed again" "number" "required" "min=1"}}{{input .D "keep_days" "Days until messages of visitors are erased" "number" "required" "min=1"}}</div>{{checkbox .D "miles" "Show miles instead of kilometres"}}{{checkbox .D "suggest" "Visitors can send messages"}}
+{{input .D "source" "Source of the coordinates, shown at the bottom of the website" "text" "maxlength=300"}}{{textarea .D "privacy" "Your privacy text"}}<p class="hint">The page Privacy lists by itself what the software stores. Add who you are and how to reach you, and have the text checked for your country.</p>
+<button type="submit">Save</button></form>
+{{end}}
